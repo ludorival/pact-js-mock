@@ -7,6 +7,7 @@ const config: Config = {
   clearMocks: true,
   // Transform .ts, .tsx, .js and .jsx files with ts-jest so we can process ESM
   transform: {
+    '^.+\\.mjs$': '<rootDir>/jest.mjs-transformer.mjs',
     '^.+\\.[tj]sx?$': [
       'ts-jest',
       { tsconfig: 'tsconfig.jest.json', isolatedModules: true },
@@ -14,7 +15,7 @@ const config: Config = {
   },
   // Allow msw and its ESM dependencies in node_modules to be transformed
   transformIgnorePatterns: [
-    '/node_modules/(?!(msw|@mswjs|@open-draft|until-async)/)',
+    '/node_modules/(?!(msw|@mswjs|@open-draft|until-async|rettime)/)',
   ],
   coverageDirectory: 'coverage',
   coverageThreshold: {
@@ -28,6 +29,6 @@ const config: Config = {
   coveragePathIgnorePatterns: ['/node_modules/', '/dist/'],
   testEnvironment: 'node',
   reporters: [['github-actions', { silent: false }], 'summary'],
-  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'mjs', 'jsx', 'json', 'node'],
 }
 export default config

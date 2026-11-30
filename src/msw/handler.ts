@@ -325,7 +325,7 @@ async function toRequest<R extends DefaultBodyType = DefaultBodyType>(
   const path = url.pathname
   const query = url.searchParams.toString() || undefined
   const body = info.query
-    ? omit(info, 'request', 'requestId')
+    ? omit(info, 'request', 'requestId', 'finalize')
     : await info.request.json().catch(() => info.request.body)
   const headers: Record<string, unknown> = {}
   info.request.headers.forEach((value, key) => (headers[key] = value))
