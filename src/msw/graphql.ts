@@ -22,7 +22,7 @@ function createGraphQLWrapper() {
       Query extends GraphQLQuery = GraphQLQuery,
       Variables extends GraphQLVariables = GraphQLVariables,
     >(
-      predicate: Parameters<GraphQLRequestHandler>[0],
+      predicate: Parameters<typeof method<Query, Variables>>[0],
       resolver: GraphQLResponseResolver<
         [Query] extends [never] ? GraphQLQuery : Query,
         Variables
