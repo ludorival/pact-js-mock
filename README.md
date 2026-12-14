@@ -375,7 +375,7 @@ export default defineConfig({
 **Configuration priority:** Options are merged in the following priority order (highest to lowest):
 
 1. Plugin configuration (passed to `pactPlugin`)
-2. Cypress environment variables (`Cypress.env('pact')`)
+2. Cypress public configuration (`expose.pact` since Cypress 16, `env.pact` before)
 3. `pact.config.json` file
 
 #### Command-Level Customization

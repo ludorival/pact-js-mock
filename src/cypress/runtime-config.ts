@@ -6,11 +6,27 @@ import type {
 } from '../types'
 
 function readEnvConfig(): PactEnvironmentConfig {
-  if (typeof Cypress === 'undefined' || typeof Cypress.env !== 'function') {
+  if (typeof Cypress === 'undefined') {
     return {}
   }
 
-  const envConfig = (Cypress.env() || {}) as Record<string, unknown>
+  // Cypress 16+ exposes public configuration through Cypress.expose();
+  // older versions only offer the synchronous Cypress.env()
+  const cypress = Cypress as unknown as {
+    expose?: () => Record<string, unknown> | undefined
+    env?: () => Record<string, unknown> | undefined
+  }
+  const read =
+    typeof cypress.expose === 'function'
+      ? cypress.expose
+      : typeof cypress.env === 'function'
+        ? cypress.env
+        : undefined
+  if (!read) {
+    return {}
+  }
+
+  const envConfig = (read.call(Cypress) || {}) as Record<string, unknown>
   const pactConfig = (envConfig.pact || {}) as Partial<PactEnvironmentConfig>
 
   return pactConfig
@@ -19,7 +35,7 @@ function readEnvConfig(): PactEnvironmentConfig {
 export function resolvePactEnvironment(): ResolvedPactEnvironment {
   // Read config from environment
   // Note: The config file (pact.config.json) is read in the plugin (Node.js side)
-  // and merged into Cypress.env() before this function is called in the browser
+  // and merged into Cypress.expose() (Cypress.env() before Cypress 16) before this function is called in the browser
   // The default consumer name and pact version are already applied in the config file reading
   const envConfig = readEnvConfig()
 
