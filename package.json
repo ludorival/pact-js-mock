@@ -54,7 +54,7 @@
     "@typescript-eslint/parser": "8.75.0",
     "@vitejs/plugin-react": "^6.0.0",
     "axios": "^1.7.7",
-    "cypress": "^13.15.0",
+    "cypress": "^16.0.0",
     "cz-conventional-changelog": "3.3.0",
     "eslint": "10.17.0",
     "eslint-plugin-prettier": "5.5.7",
