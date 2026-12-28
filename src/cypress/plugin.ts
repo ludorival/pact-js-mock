@@ -11,9 +11,16 @@ function mergePactEnv(
   // Read config from file (lowest priority)
   const fileConfig = readPactConfigFile()
 
+  // Cypress 16+ reads public values from `expose`, older versions from `env`
+  const usesExpose = Object.prototype.hasOwnProperty.call(config, 'expose')
   const existingEnv = (config.env || {}) as Record<string, unknown>
-  const existingPactEnv = (existingEnv.pact ||
-    {}) as Partial<PactEnvironmentConfig>
+  const existingExpose = (
+    usesExpose ? (config as { expose?: unknown }).expose || {} : {}
+  ) as Record<string, unknown>
+  const existingPactEnv = {
+    ...((existingEnv.pact || {}) as Partial<PactEnvironmentConfig>),
+    ...((existingExpose.pact || {}) as Partial<PactEnvironmentConfig>),
+  } as Partial<PactEnvironmentConfig>
 
   // Merge in priority order: file config (lowest) -> existing env (middle) -> provided pactEnv (highest)
   // Start with file config, then merge existing env (existing env takes precedence), then merge provided pactEnv (provided takes precedence)
@@ -30,6 +37,16 @@ function mergePactEnv(
             ...(pactEnv?.options || {}),
           }
         : undefined,
+  }
+
+  if (usesExpose) {
+    return {
+      ...config,
+      expose: {
+        ...existingExpose,
+        pact: mergedPactEnv,
+      },
+    } as Cypress.PluginConfigOptions
   }
 
   return {

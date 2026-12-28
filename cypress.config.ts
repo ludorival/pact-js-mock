@@ -6,7 +6,7 @@ const resolveFromRoot = (relativePath: string) =>
   path.resolve(__dirname, relativePath)
 
 export default defineConfig({
-  env: {
+  expose: {
     pact: {
       consumerName: 'test-consumer',
       pactVersion: '2.0.0',

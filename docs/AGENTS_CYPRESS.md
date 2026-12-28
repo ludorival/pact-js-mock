@@ -246,7 +246,7 @@ Update `pact.config.json` or `cypress.config.ts` plugin config:
 - `basePath` option to strip base path from URLs
 - Matching rules for dynamic data (Pact V3/V4)
 
-**Configuration priority**: Plugin config → Cypress.env('pact') → pact.config.json
+**Configuration priority**: Plugin config → `expose.pact` (Cypress 16+) or `env.pact` (older Cypress) → pact.config.json
 
 ## 5. Verify Migration
 
